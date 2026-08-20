@@ -13,6 +13,7 @@ Documentación oficial de la librería `@crudbera/form` según la Especificació
 | Estado y Headless | [rendimiento.md](rendimiento.md) | State flow, register y arquitectura de señales |
 | Casos de Uso | [casos-de-uso.md](casos-de-uso.md) | UCB-01, UCB-02 y UCB-03 |
 | Adaptadores UI | [adaptadores.md](adaptadores.md) | Integración con Vue, React y Svelte |
+| Plan de Implementación | [implementation-plan.md](implementation-plan.md) | Estado de fases y estructura del core |
 
 ## Información del Paquete
 

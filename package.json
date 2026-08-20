@@ -1,0 +1,23 @@
+{
+  "name": "crudbera-forms",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Framework-Agnostic Headless Form Management with Native CRUD & Schema Integration",
+  "scripts": {
+    "build": "pnpm -r run build",
+    "typecheck": "pnpm -r run typecheck",
+    "test": "pnpm -r run test",
+    "lint": "pnpm -r run lint",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "prettier": "^3.3.3",
+    "typescript": "^5.6.3"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["esbuild"]
+  }
+}
