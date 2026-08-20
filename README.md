@@ -131,4 +131,16 @@ remove(0);
 
 ## Documentación Técnica
 
-La especificación técnica oficial completa se encuentra en `especificacion_crudbera_forms.pdf` (no versionada en el repositorio).
+La documentación completa de la librería se encuentra en [`docs/`](docs/README.md):
+
+| Módulo | Archivo | Descripción |
+|---|---|---|
+| Introducción | [docs/introduccion.md](docs/introduccion.md) | Visión, propósito y sinergia con Crudbera Core |
+| Capacidades | [docs/capacidades.md](docs/capacidades.md) | Matriz de funcionalidades core |
+| CRUD Sync | [docs/crud-sync.md](docs/crud-sync.md) | Sincronización con entidades CRUD (create / update / patch) |
+| Validación | [docs/validacion.md](docs/validacion.md) | Motor de validación y errores 422 |
+| Estado y Headless | [docs/rendimiento.md](docs/rendimiento.md) | State flow, register y arquitectura de señales |
+| Casos de Uso | [docs/casos-de-uso.md](docs/casos-de-uso.md) | UCB-01, UCB-02 y UCB-03 |
+| Adaptadores UI | [docs/adaptadores.md](docs/adaptadores.md) | Integración con Vue, React y Svelte |
+
+La especificación técnica oficial original se encuentra en `especificacion_crudbera_forms.pdf` (no versionada en el repositorio).
