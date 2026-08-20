@@ -21,7 +21,7 @@ Documento vivo del plan de implementación de `@crudbera/form` según la Especif
 | **5. Draft persistence**   | Storage adapter               | Auto-guardado con debounce y recovery (localStorage/IndexedDB)                                                                                                                                                        | ✅ Completada            |
 | **6. Tests**               | Vitest                        | Unitarios por subsistema + integración de UCB-01/02/03                                                                                                                                                                | ✅ Completada (40 tests) |
 | **7. Build y publicación** | Empaquetado                   | ESM/CJS, exports en `package.json`, tipos                                                                                                                                                                             | ✅ Completada            |
-| **8. Adaptadores UI**      | Vue / React / Svelte          | `@crudbera/form-vue` (`useCrudberaForm` + `register` reactivo), `@crudbera/form-react` (`useCrudberaForm` + `useSyncExternalStore`), `@crudbera/form-svelte` (`createFormRune` con runes)                             | ✅ Completada            |
+| **8. Adaptadores UI** | Vue / React / Svelte / Angular | `@crudbera/form-vue` (`useCrudberaForm` + `register` reactivo), `@crudbera/form-react` (`useCrudberaForm` + `useSyncExternalStore`), `@crudbera/form-svelte` (`createFormRune` con runes), `@crudbera/form-angular` (`useCrudberaForm` con Signals) | ✅ Completada |
 
 ## Estructura del core
 
