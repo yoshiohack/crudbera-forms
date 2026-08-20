@@ -2,9 +2,9 @@
 
 Framework-Agnostic Headless Form Management with Native CRUD & Schema Integration
 
-Paquete | Target / Core | Validación | Estado
----|---|---|---
-`@crudbera/form` | TypeScript / Crudbera Core | Standard Schema (Zod/Valibot) | Especificación v1.0.0
+| Paquete          | Target / Core              | Validación                    | Estado                |
+| ---------------- | -------------------------- | ----------------------------- | --------------------- |
+| `@crudbera/form` | TypeScript / Crudbera Core | Standard Schema (Zod/Valibot) | Especificación v1.0.0 |
 
 ## Visión
 
@@ -18,16 +18,16 @@ A diferencia de librerías genéricas de formularios (React Hook Form, VeeValida
 
 ## Matriz de Capacidades
 
-| Módulo / Feature | Categoría | Descripción Técnica y Alcance |
-|---|---|---|
-| Direct Resource Binding | CRUD SYNC | Vinculación directa a un `CrudResource`. Métodos automáticos `submit()` que discriminan internamente si ejecutan `create()`, `update()` o `patch()` según la presencia del identificador. |
-| Differential Payload (Dirty Patch) | CRUD SYNC | Extrae y envía al backend únicamente los campos modificados (`dirtyValues`), optimizando el tráfico de red y previniendo sobreescrituras en operaciones PATCH. |
-| Standard Schema Validation | VALIDACIÓN | Validación asíncrona y síncrona en cliente usando el estándar unificado Standard Schema (compatible sin adaptadores con Zod, Valibot y ArkType). |
-| Server Error Ingestion (422) | VALIDACIÓN | Ingesta transparente de errores de validación normalizados desde `CrudValidationError` (RFC 7807, Laravel, NestJS), distribuyéndolos en el árbol de campos sin intervención manual. |
-| Granular State Engine | STATE FLOW | Seguimiento granular a nivel de campo y formulario: `isDirty`, `isTouched`, `isValid`, `isValidating`, `isSubmitting`, `submitCount` y `errors`. |
-| Nested & Dynamic Arrays | STATE FLOW | Manejo completo de estructuras anidadas profundas y colecciones dinámicas (`useFieldArray`: `append`, `prepend`, `remove`, `swap`, `move`, `insert`). |
-| Draft Auto-Persistence | OFFLINE | Guardado automático de borradores en almacenamiento local (Storage Adapter / IndexedDB) con debounce configurable y recuperación ante recarga de página. |
-| Headless UI Adapters | FRAMEWORK UI | Generador de bindings universales para componentes (`register(field)`, `bindInput()`) y adaptadores para Vue 3 (`useForm`) y React (`useCrudberaForm`). |
+| Módulo / Feature                   | Categoría    | Descripción Técnica y Alcance                                                                                                                                                             |
+| ---------------------------------- | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Direct Resource Binding            | CRUD SYNC    | Vinculación directa a un `CrudResource`. Métodos automáticos `submit()` que discriminan internamente si ejecutan `create()`, `update()` o `patch()` según la presencia del identificador. |
+| Differential Payload (Dirty Patch) | CRUD SYNC    | Extrae y envía al backend únicamente los campos modificados (`dirtyValues`), optimizando el tráfico de red y previniendo sobreescrituras en operaciones PATCH.                            |
+| Standard Schema Validation         | VALIDACIÓN   | Validación asíncrona y síncrona en cliente usando el estándar unificado Standard Schema (compatible sin adaptadores con Zod, Valibot y ArkType).                                          |
+| Server Error Ingestion (422)       | VALIDACIÓN   | Ingesta transparente de errores de validación normalizados desde `CrudValidationError` (RFC 7807, Laravel, NestJS), distribuyéndolos en el árbol de campos sin intervención manual.       |
+| Granular State Engine              | STATE FLOW   | Seguimiento granular a nivel de campo y formulario: `isDirty`, `isTouched`, `isValid`, `isValidating`, `isSubmitting`, `submitCount` y `errors`.                                          |
+| Nested & Dynamic Arrays            | STATE FLOW   | Manejo completo de estructuras anidadas profundas y colecciones dinámicas (`useFieldArray`: `append`, `prepend`, `remove`, `swap`, `move`, `insert`).                                     |
+| Draft Auto-Persistence             | OFFLINE      | Guardado automático de borradores en almacenamiento local (Storage Adapter / IndexedDB) con debounce configurable y recuperación ante recarga de página.                                  |
+| Headless UI Adapters               | FRAMEWORK UI | Generador de bindings universales para componentes (`register(field)`, `bindInput()`) y adaptadores para Vue 3 (`useForm`) y React (`useCrudberaForm`).                                   |
 
 ## Subsistemas
 
@@ -123,24 +123,24 @@ remove(0);
 
 ## Integración con Frameworks de UI (Adaptadores)
 
-| Paquete Adaptador | Primitiva / Hook Expuesto | Ejemplo de Sintaxis en Template |
-|---|---|---|
-| `@crudbera/form-vue` | `useCrudberaForm(options)` | `<input v-model="name.value" :aria-invalid="!!name.error" />` |
-| `@crudbera/form-react` | `useCrudberaForm(options)` | `<input {...register('name')} />` + `{errors.name && <span>...</span>}` |
-| `@crudbera/form-svelte` | `createFormRune(options)` | `<input bind:value={$form.name} />` |
+| Paquete Adaptador       | Primitiva / Hook Expuesto  | Ejemplo de Sintaxis en Template                                         |
+| ----------------------- | -------------------------- | ----------------------------------------------------------------------- |
+| `@crudbera/form-vue`    | `useCrudberaForm(options)` | `<input v-model="name.value" :aria-invalid="!!name.error" />`           |
+| `@crudbera/form-react`  | `useCrudberaForm(options)` | `<input {...register('name')} />` + `{errors.name && <span>...</span>}` |
+| `@crudbera/form-svelte` | `createFormRune(options)`  | `<input bind:value={$form.name} />`                                     |
 
 ## Documentación Técnica
 
 La documentación completa de la librería se encuentra en [`docs/`](docs/README.md):
 
-| Módulo | Archivo | Descripción |
-|---|---|---|
-| Introducción | [docs/introduccion.md](docs/introduccion.md) | Visión, propósito y sinergia con Crudbera Core |
-| Capacidades | [docs/capacidades.md](docs/capacidades.md) | Matriz de funcionalidades core |
-| CRUD Sync | [docs/crud-sync.md](docs/crud-sync.md) | Sincronización con entidades CRUD (create / update / patch) |
-| Validación | [docs/validacion.md](docs/validacion.md) | Motor de validación y errores 422 |
-| Estado y Headless | [docs/rendimiento.md](docs/rendimiento.md) | State flow, register y arquitectura de señales |
-| Casos de Uso | [docs/casos-de-uso.md](docs/casos-de-uso.md) | UCB-01, UCB-02 y UCB-03 |
-| Adaptadores UI | [docs/adaptadores.md](docs/adaptadores.md) | Integración con Vue, React y Svelte |
+| Módulo            | Archivo                                      | Descripción                                                 |
+| ----------------- | -------------------------------------------- | ----------------------------------------------------------- |
+| Introducción      | [docs/introduccion.md](docs/introduccion.md) | Visión, propósito y sinergia con Crudbera Core              |
+| Capacidades       | [docs/capacidades.md](docs/capacidades.md)   | Matriz de funcionalidades core                              |
+| CRUD Sync         | [docs/crud-sync.md](docs/crud-sync.md)       | Sincronización con entidades CRUD (create / update / patch) |
+| Validación        | [docs/validacion.md](docs/validacion.md)     | Motor de validación y errores 422                           |
+| Estado y Headless | [docs/rendimiento.md](docs/rendimiento.md)   | State flow, register y arquitectura de señales              |
+| Casos de Uso      | [docs/casos-de-uso.md](docs/casos-de-uso.md) | UCB-01, UCB-02 y UCB-03                                     |
+| Adaptadores UI    | [docs/adaptadores.md](docs/adaptadores.md)   | Integración con Vue, React y Svelte                         |
 
 La especificación técnica oficial original se encuentra en `especificacion_crudbera_forms.pdf` (no versionada en el repositorio).

@@ -2,50 +2,110 @@
 
 Crudbera Forms es un motor puramente desacoplado del DOM. Los adaptadores exponen primitivas específicas de cada framework sin romper el núcleo headless.
 
-| Paquete Adaptador | Primitiva / Hook Expuesto | Ejemplo de Sintaxis en Template |
-|---|---|---|
-| `@crudbera/form-vue` | `useCrudberaForm(options)` | `<input v-model="name.value" :aria-invalid="!!name.error" />` |
-| `@crudbera/form-react` | `useCrudberaForm(options)` | `<input {...register('name')} />`<br />`{errors.name && <span>...</span>}` |
-| `@crudbera/form-svelte` | `createFormRune(options)` | `<input bind:value={$form.name} />` |
+Todos los adaptadores consumen el core `@crudbera/form` y mantienen la misma configuración (`resource`, `mode`, `id`, `patchOnlyDirty`, `validationSchema`, `initialValues`, callbacks, etc.).
 
-## Vue 3
+| Paquete Adaptador       | Primitiva / Hook Expuesto  | Sintaxis en Template                                                    |
+| ----------------------- | -------------------------- | ----------------------------------------------------------------------- |
+| `@crudbera/form-vue`    | `useCrudberaForm(options)` | `<input v-model="name.value" :aria-invalid="!!name.error" />`           |
+| `@crudbera/form-react`  | `useCrudberaForm(options)` | `<input {...register('name')} />` + `{errors.name && <span>...</span>}` |
+| `@crudbera/form-svelte` | `createFormRune(options)`  | `<input bind:value={name.value} />`                                     |
 
-```vue
-<script setup>
-const { name } = useCrudberaForm(options);
-</script>
+## React (`@crudbera/form-react`)
 
-<template>
-  <input v-model="name.value" :aria-invalid="!!name.error" />
-  <span v-if="name.error">{{ name.error }}</span>
-</template>
-```
-
-## React
+El hook `useCrudberaForm` usa `useSyncExternalStore` para re-renderizar solo cuando el estado del formulario cambia. `register(path)` devuelve props listas para el input.
 
 ```tsx
+import { useCrudberaForm } from '@crudbera/form-react';
+import { usersResource } from './api';
+
 function UserForm() {
-  const { register, errors } = useCrudberaForm(options);
+  const { register, errors, formState, submit } = useCrudberaForm({
+    resource: usersResource,
+    mode: 'create',
+    validationSchema: usersResource.schemas.create,
+    initialValues: { name: '', email: '', role: 'viewer' },
+    onSubmitSuccess: (createdUser) => console.log('Creado:', createdUser.id)
+  });
 
   return (
-    <form>
-      <input {...register('name')} />
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        void submit();
+      }}
+    >
+      <input aria-label="name" {...register('name')} />
       {errors.name && <span>{errors.name}</span>}
+      <button disabled={formState.isSubmitting}>Guardar</button>
     </form>
   );
 }
 ```
 
-## Svelte
+## Vue 3 (`@crudbera/form-vue`)
+
+El composable `useCrudberaForm` expone `register(path)`/`field(path)` que devuelven un objeto reactivo con getters/setters: `name.value` se lee y se escribe de forma reactiva (ideal para `v-model`).
+
+```vue
+<script setup>
+import { useCrudberaForm } from '@crudbera/form-vue';
+
+const { register, errors, formState, submit } = useCrudberaForm({
+  resource: usersResource,
+  mode: 'create',
+  validationSchema: usersResource.schemas.create,
+  initialValues: { name: '', email: '', role: 'viewer' }
+});
+
+const name = register('name');
+</script>
+
+<template>
+  <form @submit.prevent="submit()">
+    <input v-model="name.value" :aria-invalid="!!name.error" />
+    <span v-if="name.error">{{ name.error }}</span>
+    <button :disabled="formState.isSubmitting.value">Guardar</button>
+  </form>
+</template>
+```
+
+## Svelte 5 (`@crudbera/form-svelte`)
+
+El factory `createFormRune` usa runes (`$state`) de Svelte 5. Los fields expuestos tienen getters/setters reactivos que leen el estado del rune.
 
 ```svelte
 <script>
-  const { form } = createFormRune(options);
+  import { createFormRune } from '@crudbera/form-svelte';
+
+  const form = createFormRune({
+    resource: usersResource,
+    mode: 'create',
+    validationSchema: usersResource.schemas.create,
+    initialValues: { name: '', email: '', role: 'viewer' }
+  });
+
+  const name = form.field('name');
 </script>
 
-<input bind:value={$form.name} />
+<form>
+  <input bind:value={name.value} aria-invalid={!!name.error} />
+  {#if name.error}<span>{name.error}</span>{/if}
+  <button disabled={form.formState.isSubmitting} onclick={() => form.submit()}>
+    Guardar
+  </button>
+</form>
 ```
+
+> Nota: `destroy()` desuscribe el form del store. En Svelte, invócalo en `$effect` de limpieza si gestionas el ciclo de vida manualmente.
 
 ## Extensibilidad
 
-Gracias al núcleo headless (`register`, `bindInput`, suscripciones reactivas), es posible construir adaptadores para cualquier otro framework (Web Components, Angular Signals, etc.) sin modificar la librería base.
+Gracias al núcleo headless (`register`, `bindInput`, suscripciones reactivas y el contador `version` para stores externos), es posible construir adaptadores para cualquier otro framework (Web Components, Angular Signals, Solid, etc.) sin modificar la librería base.
+
+### Contrato para nuevos adaptadores
+
+El core `FormInstance` expone:
+
+- `subscribe(listener)` / `version` → para hooks como `useSyncExternalStore`, `watchEffect` o runes.
+- `register(path)` → `FieldHandle` con `value`, `error`, `isDirty`, `isTouched`, `isValid` y métodos `set`, `onChange`, `onBlur`.
+- `submit()`, `reset()`, `setValue()`, `createFieldArray()` → mutaciones y flujo CRUD.

@@ -1,0 +1,44 @@
+{
+  "name": "@crudbera/form-vue",
+  "version": "0.1.0",
+  "description": "Vue 3 adapter for Crudbera Forms",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "keywords": [
+    "forms",
+    "vue",
+    "crud",
+    "headless"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "vue": "^3.4.0",
+    "@crudbera/form": "^0.1.0"
+  },
+  "devDependencies": {
+    "@crudbera/form": "workspace:*",
+    "tsup": "^8.3.5",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.8",
+    "vue": "^3.5.13",
+    "zod": "^4.4.3"
+  }
+}

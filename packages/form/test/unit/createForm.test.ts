@@ -28,7 +28,7 @@ function makeResource() {
     },
     patch: async (_id, data) => {
       calls.push('patch');
-      return { id: 'usr_001', ...data };
+      return { id: 'usr_001', ...data } as User;
     }
   });
   return { resource, calls };
@@ -64,12 +64,12 @@ describe('createForm', () => {
       initialValues: { name: '', email: '', role: 'viewer' }
     });
     const name = form.register('name');
-    let snapshot;
+    let snapshot: { value: unknown } | undefined;
     name.subscribe((value) => {
       snapshot = value;
     });
     name.onChange('Ana');
-    expect(snapshot.value).toBe('Ana');
+    expect(snapshot?.value).toBe('Ana');
   });
 
   it('setError/clearErrors gestionan errores de forma granular', () => {
@@ -150,7 +150,7 @@ describe('createForm con CRUD', () => {
     resource.patch = async (_id, data) => {
       calls.push('patch');
       patchPayload = data;
-      return { id: 'usr_001', ...data };
+      return { id: 'usr_001', ...data } as User;
     };
     form.register('name').onChange('Nuevo');
     await form.submit();

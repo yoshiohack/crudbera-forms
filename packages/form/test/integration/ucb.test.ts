@@ -23,7 +23,7 @@ function makeUsersResource() {
       return { id: 'usr_001', ...data };
     },
     update: async (id, data) => ({ id, ...data }),
-    patch: async (id, data) => ({ id, ...data })
+    patch: async (id, data) => ({ id, ...data }) as User
   });
 }
 
@@ -60,7 +60,7 @@ describe('UCB-01: Formulario de creación con validación Zod y envío CRUD', ()
 describe('UCB-02: Formulario de edición con dirty-check (PATCH parcial)', () => {
   it('envía únicamente los campos modificados', async () => {
     const usersResource = makeUsersResource();
-    const patch = vi.fn(async (id: string, data: Partial<User>) => ({ id, ...data }));
+    const patch = vi.fn(async (id: string, data: Partial<User>) => ({ id, ...data }) as User);
     const resource = { ...usersResource, patch };
     const onConflict = vi.fn();
 
@@ -85,7 +85,7 @@ describe('UCB-02: Formulario de edición con dirty-check (PATCH parcial)', () =>
 
   it('no envía campos sin modificar', async () => {
     const usersResource = makeUsersResource();
-    const patch = vi.fn(async (id: string, data: Partial<User>) => ({ id, ...data }));
+    const patch = vi.fn(async (id: string, data: Partial<User>) => ({ id, ...data }) as User);
     const editForm = createForm<User>({
       resource: { ...usersResource, patch },
       mode: 'edit',

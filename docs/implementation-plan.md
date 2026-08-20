@@ -11,16 +11,17 @@ Documento vivo del plan de implementación de `@crudbera/form` según la Especif
 
 ## Fases
 
-| Fase | Alcance | Entregables | Estado |
-|---|---|---|---|
-| **0. Scaffolding** | Monorepo, tooling | `pnpm-workspace.yaml`, `tsconfig.base.json`, `tsup`, Vitest, ESLint, Prettier, CI | ✅ Completada |
-| **1. Motor reactivo** | `createForm`, estado granular | Store de señales por campo; `register`, `bindInput`, `subscribe`, `setValue`, `reset`, `submit`; flags `isDirty`, `isTouched`, `isValid`, `isValidating`, `isSubmitting`, `submitCount`, `errors`; `FieldPath` tipado | ✅ Completada |
-| **2. Validación** | Standard Schema | Validación sync/async multicapa (`onChange`, `onBlur`, `pre-submit`) | ✅ Completada |
-| **3. CRUD Sync** | `CrudResource`, `submit` | Dispatch automático create/update/patch; `loadInitialData`; pipeline de transformación; `dirtyValues` / `patchOnlyDirty`; ingesta de errores 422 | ✅ Completada |
-| **4. Arrays dinámicos** | `createFieldArray` | `fields`, `append`, `prepend`, `remove`, `swap`, `move`, `insert`; paths anidados | ✅ Completada |
-| **5. Draft persistence** | Storage adapter | Auto-guardado con debounce y recovery (localStorage/IndexedDB) | ✅ Completada |
-| **6. Tests** | Vitest | Unitarios por subsistema + integración de UCB-01/02/03 | ✅ Completada (40 tests) |
-| **7. Build y publicación** | Empaquetado | ESM/CJS, exports en `package.json`, tipos | ✅ Completada |
+| Fase                       | Alcance                       | Entregables                                                                                                                                                                                                           | Estado                   |
+| -------------------------- | ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ |
+| **0. Scaffolding**         | Monorepo, tooling             | `pnpm-workspace.yaml`, `tsconfig.base.json`, `tsup`, Vitest, ESLint, Prettier, CI                                                                                                                                     | ✅ Completada            |
+| **1. Motor reactivo**      | `createForm`, estado granular | Store de señales por campo; `register`, `bindInput`, `subscribe`, `setValue`, `reset`, `submit`; flags `isDirty`, `isTouched`, `isValid`, `isValidating`, `isSubmitting`, `submitCount`, `errors`; `FieldPath` tipado | ✅ Completada            |
+| **2. Validación**          | Standard Schema               | Validación sync/async multicapa (`onChange`, `onBlur`, `pre-submit`)                                                                                                                                                  | ✅ Completada            |
+| **3. CRUD Sync**           | `CrudResource`, `submit`      | Dispatch automático create/update/patch; `loadInitialData`; pipeline de transformación; `dirtyValues` / `patchOnlyDirty`; ingesta de errores 422                                                                      | ✅ Completada            |
+| **4. Arrays dinámicos**    | `createFieldArray`            | `fields`, `append`, `prepend`, `remove`, `swap`, `move`, `insert`; paths anidados                                                                                                                                     | ✅ Completada            |
+| **5. Draft persistence**   | Storage adapter               | Auto-guardado con debounce y recovery (localStorage/IndexedDB)                                                                                                                                                        | ✅ Completada            |
+| **6. Tests**               | Vitest                        | Unitarios por subsistema + integración de UCB-01/02/03                                                                                                                                                                | ✅ Completada (40 tests) |
+| **7. Build y publicación** | Empaquetado                   | ESM/CJS, exports en `package.json`, tipos                                                                                                                                                                             | ✅ Completada            |
+| **8. Adaptadores UI**      | Vue / React / Svelte          | `@crudbera/form-vue` (`useCrudberaForm` + `register` reactivo), `@crudbera/form-react` (`useCrudberaForm` + `useSyncExternalStore`), `@crudbera/form-svelte` (`createFormRune` con runes)                             | ✅ Completada            |
 
 ## Estructura del core
 

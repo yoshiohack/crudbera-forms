@@ -1,0 +1,46 @@
+{
+  "name": "@crudbera/form-svelte",
+  "version": "0.1.0",
+  "description": "Svelte 5 (runes) adapter for Crudbera Forms",
+  "type": "module",
+  "main": "./dist/index.svelte.js",
+  "module": "./dist/index.svelte.js",
+  "types": "./dist/index.svelte.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.svelte.d.ts",
+      "import": "./dist/index.svelte.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "svelte-package",
+    "typecheck": "svelte-check --tsconfig ./tsconfig.json",
+    "test": "vitest run"
+  },
+  "keywords": [
+    "forms",
+    "svelte",
+    "runes",
+    "crud",
+    "headless"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@crudbera/form": "^0.1.0",
+    "svelte": "^5.0.0"
+  },
+  "devDependencies": {
+    "@crudbera/form": "workspace:*",
+    "@sveltejs/package": "^2.5.8",
+    "@sveltejs/vite-plugin-svelte": "^4.0.0",
+    "svelte": "^5.1.0",
+    "svelte-check": "^4.0.0",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.8"
+  }
+}

@@ -16,8 +16,8 @@ export interface CrudResource<T> {
   update?(id: string | number, data: T): MaybePromise<T>;
   patch?(id: string | number, data: Partial<T>): MaybePromise<T>;
   schemas?: {
-    create?: StandardSchemaV1<T>;
-    update?: StandardSchemaV1<T>;
+    create?: StandardSchemaV1<unknown, unknown>;
+    update?: StandardSchemaV1<unknown, unknown>;
   };
 }
 
@@ -37,7 +37,7 @@ export interface FormConfig<T> {
   id?: string | number;
   loadInitialData?: boolean;
   patchOnlyDirty?: boolean;
-  validationSchema?: StandardSchemaV1<T>;
+  validationSchema?: StandardSchemaV1<unknown, unknown>;
   initialValues: T;
   transform?: (values: T) => T;
   validateOn?: ValidationTrigger[];

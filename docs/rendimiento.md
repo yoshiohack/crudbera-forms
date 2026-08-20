@@ -8,15 +8,15 @@ El estado de cada campo se **aísla** para evitar re-renderizar todo el árbol d
 
 Seguimiento granular a nivel de campo y formulario:
 
-| Flag | Ámbito | Descripción |
-|---|---|---|
-| `isDirty` | campo / formulario | El valor difiere del valor inicial. |
-| `isTouched` | campo | El usuario interactuó con el campo. |
-| `isValid` | campo / formulario | El valor cumple el esquema. |
-| `isValidating` | formulario | Validación asíncrona en curso. |
-| `isSubmitting` | formulario | Petición CRUD en curso. |
-| `submitCount` | formulario | Número de intentos de envío. |
-| `errors` | campo / formulario | Errores de validación actuales. |
+| Flag           | Ámbito             | Descripción                         |
+| -------------- | ------------------ | ----------------------------------- |
+| `isDirty`      | campo / formulario | El valor difiere del valor inicial. |
+| `isTouched`    | campo              | El usuario interactuó con el campo. |
+| `isValid`      | campo / formulario | El valor cumple el esquema.         |
+| `isValidating` | formulario         | Validación asíncrona en curso.      |
+| `isSubmitting` | formulario         | Petición CRUD en curso.             |
+| `submitCount`  | formulario         | Número de intentos de envío.        |
+| `errors`       | campo / formulario | Errores de validación actuales.     |
 
 ## Headless Register
 

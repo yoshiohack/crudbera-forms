@@ -31,9 +31,7 @@ export interface FormInstance<T> {
   setValues(values: T): void;
   register<P extends FieldPath<T>>(path: P): FieldHandle<FieldPathValue<T, P>>;
   bindInput<P extends FieldPath<T>>(path: P): InputBindings<FieldPathValue<T, P>>;
-  createFieldArray<N extends FieldArrayName<T>>(
-    name: N
-  ): FieldArrayApi<FieldArrayItem<T, N>>;
+  createFieldArray<N extends FieldArrayName<T>>(name: N): FieldArrayApi<FieldArrayItem<T, N>>;
   dirtyValues(): Partial<T>;
   reset(): void;
   submit(): Promise<T | undefined>;
@@ -46,6 +44,7 @@ export interface FormInstance<T> {
   readonly isSubmitting: boolean;
   readonly isLoading: boolean;
   readonly submitCount: number;
+  readonly version: number;
   subscribe(listener: () => void): () => void;
 }
 
@@ -80,7 +79,7 @@ export function createForm<T>(config: FormConfig<T>): FormInstance<T> {
     saveDraft();
   }
 
-  function resolveSchema(): StandardSchemaV1<T> | undefined {
+  function resolveSchema(): StandardSchemaV1<unknown, unknown> | undefined {
     if (config.validationSchema) {
       return config.validationSchema;
     }
@@ -495,6 +494,9 @@ export function createForm<T>(config: FormConfig<T>): FormInstance<T> {
     },
     get submitCount() {
       return submitCount.get();
+    },
+    get version() {
+      return notifySignal.get();
     },
     subscribe: (listener) => {
       return notifySignal.subscribe(() => listener());

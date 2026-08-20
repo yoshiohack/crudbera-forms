@@ -32,11 +32,7 @@ export function createHttp422Error(message: string, errors: FormErrors): Http422
   return error;
 }
 
-function flattenErrors(
-  value: unknown,
-  prefix: string,
-  result: FormErrors
-): void {
+function flattenErrors(value: unknown, prefix: string, result: FormErrors): void {
   if (!value || typeof value !== 'object') {
     return;
   }

@@ -11,14 +11,14 @@ El formulario acepta una instancia de `CrudResource` y opcionalmente un ID o ent
 
 ### Configuración relevante
 
-| Opción | Tipo | Descripción |
-|---|---|---|
-| `resource` | `CrudResource` | Recurso tipado vinculado al formulario. |
-| `mode` | `'create' \| 'edit'` | Modo de operación del formulario. |
-| `id` | `string \| number` | Identificador de la entidad a editar. |
-| `loadInitialData` | `boolean` | Ejecuta `resource.getById(id)` automáticamente al montar. |
-| `patchOnlyDirty` | `boolean` | Envía solo los campos modificados (dirty patch). |
-| `onConflict` | `(serverData) => void` | Resuelve conflictos de concurrencia (ETag / 409). |
+| Opción            | Tipo                   | Descripción                                               |
+| ----------------- | ---------------------- | --------------------------------------------------------- |
+| `resource`        | `CrudResource`         | Recurso tipado vinculado al formulario.                   |
+| `mode`            | `'create' \| 'edit'`   | Modo de operación del formulario.                         |
+| `id`              | `string \| number`     | Identificador de la entidad a editar.                     |
+| `loadInitialData` | `boolean`              | Ejecuta `resource.getById(id)` automáticamente al montar. |
+| `patchOnlyDirty`  | `boolean`              | Envía solo los campos modificados (dirty patch).          |
+| `onConflict`      | `(serverData) => void` | Resuelve conflictos de concurrencia (ETag / 409).         |
 
 ## Limpieza y Transformación Previa al Envío
 
